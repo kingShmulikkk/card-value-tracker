@@ -1,0 +1,4 @@
+*.jks
+*.idsig
+android/out/
+android/assets/
