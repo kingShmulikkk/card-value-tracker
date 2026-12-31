@@ -94,18 +94,18 @@ footer{border-top:1px solid var(--line);padding-block:18px 40px;color:var(--soft
 <footer><div class="wrap">
   <p data-t="f1"></p><p id="fx"></p><p data-t="f3"></p>
   <div class="row"><button data-act="backup" data-t="backup"></button><button data-act="restore" data-t="restore"></button><input type="file" id="file" accept=".json,application/json" hidden></div>
-  <p><a href="https://carddex.dev">Data by CardDex</a>. <span data-t="fan"></span></p>
+  <p><a href="https://carddex.dev">Data by CardDex</a>, <a href="https://tcgcsv.com">TCGCSV</a>. <a href="https://www.pokeinvest.io">Prices by PokeInvest</a>. <span data-t="fan"></span></p>
 </div></footer>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
 {
-const VERSION=3, API='https://api.carddex.dev/v1', KEY='card-value-tracker', PAGE=48;
+const VERSION=4, API='https://api.carddex.dev/v1', KEY='card-value-tracker', PAGE=48;
 const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const LANG={en:1,ja:1,'zh-cn':1,'zh-tw':1,ko:1}, NOPRICE=['zh-cn'];
 const UI={"en": "English", "he": "עברית", "es": "Español", "fr": "Français", "de": "Deutsch", "ja": "日本語"}, MODES=["light", "night", "volcano", "sea", "forest", "thunder", "haunted", "fairy", "handheld", "holo", "gold"];
 /* Page texts. To fix a translation, edit the line at the same place in that language's list. */
-const KEYS="title us eu d1 d7 d30 search col cart items settings f1 fx f3 backup restore fan l_en l_ja l_zh-cn l_zh-tw l_ko s1 s7 s30 n1 n7 n30 ph o_num o_new o_old o_most o_least o_name ss_cat ss_new ss_old ss_amt a_lang a_sort a_sets a_mkt a_chg a_cur sets nop nopic allsets again loadsets finding none none2 more comparing ncards collect own1 addcart cart1 nomkt loadp yourp each nopicture value noprice valuable r30 r90 r365 alllang copies emptyc emptyc2 emptyk emptyk2 gosearch cost ship moveall clear remove last close uslong eulong addcol own2 cart2 ownlabel saveprice usemkt high low loadg nog addedc addedk removed undo cleared moved psaved pmkt bloaded bbad nosave e_net e_day e_fast e_srv e_part boxh boxp lang theme sv_note sv_run sv_stop other ebay chk chkl est estsum estnote pcharts setown bset rise fall recent colfind prev next fewer another valgraph collectr cnote cnone upd updnow ver needapp getapp".split(' ');
+const KEYS="title us eu d1 d7 d30 search col cart items settings f1 fx f3 backup restore fan l_en l_ja l_zh-cn l_zh-tw l_ko s1 s7 s30 n1 n7 n30 ph o_num o_new o_old o_most o_least o_name ss_cat ss_new ss_old ss_amt a_lang a_sort a_sets a_mkt a_chg a_cur sets nop nopic allsets again loadsets finding none none2 more comparing ncards collect own1 addcart cart1 nomkt loadp yourp each nopicture value noprice valuable r30 r90 r365 alllang copies emptyc emptyc2 emptyk emptyk2 gosearch cost ship moveall clear remove last close uslong eulong addcol own2 cart2 ownlabel saveprice usemkt high low loadg nog addedc addedk removed undo cleared moved psaved pmkt bloaded bbad nosave e_net e_day e_fast e_srv e_part boxh boxp lang theme sv_note sv_run sv_stop other ebay chk chkl est estsum estnote pcharts setown bset rise fall recent colfind prev next fewer another valgraph collectr cnote cnone upd updnow ver needapp getapp offer promos jpold sv_us".split(' ');
 const WORDS={
 "en":[
 "Card value tracker",
@@ -255,7 +255,11 @@ const WORDS={
 "Open it now",
 "Version {0}",
 "This update needs a new app file.",
-"Download it"
+"Download it",
+"No recent sales. Cheapest offer: {0}",
+"Promos and special releases",
+"The Japanese prices are from {0}. The daily update has stopped.",
+"Set values add up one of every card that has a price, from US sales."
 ],
 "he":[
 "מעקב שווי קלפים",
@@ -405,7 +409,11 @@ const WORDS={
 "לפתוח עכשיו",
 "גרסה {0}",
 "העדכון הזה דורש קובץ אפליקציה חדש.",
-"להורדה"
+"להורדה",
+"אין מכירות אחרונות. ההצעה הזולה ביותר: {0}",
+"קלפי פרומו והוצאות מיוחדות",
+"המחירים היפניים הם מתאריך {0}. העדכון היומי נעצר.",
+"שווי סט הוא סכום של קלף אחד מכל סוג שיש לו מחיר, לפי מכירות בארה\"ב."
 ],
 "es":[
 "Valor de mis cartas",
@@ -555,7 +563,11 @@ const WORDS={
 "Abrirla ahora",
 "Versión {0}",
 "Esta actualización necesita un archivo de app nuevo.",
-"Descargarlo"
+"Descargarlo",
+"Sin ventas recientes. Oferta más barata: {0}",
+"Promos y ediciones especiales",
+"Los precios japoneses son del {0}. La actualización diaria se ha detenido.",
+"El valor de un set suma una de cada carta con precio, según ventas en EE. UU."
 ],
 "fr":[
 "Valeur de mes cartes",
@@ -705,7 +717,11 @@ const WORDS={
 "L'ouvrir",
 "Version {0}",
 "Cette mise à jour demande un nouveau fichier d'application.",
-"Le télécharger"
+"Le télécharger",
+"Aucune vente récente. Offre la moins chère : {0}",
+"Promos et éditions spéciales",
+"Les prix japonais datent du {0}. La mise à jour quotidienne s'est arrêtée.",
+"La valeur d'un set additionne une carte de chaque ayant un prix, d'après les ventes américaines."
 ],
 "de":[
 "Kartenwert-Tracker",
@@ -855,7 +871,11 @@ const WORDS={
 "Jetzt öffnen",
 "Version {0}",
 "Dieses Update braucht eine neue App-Datei.",
-"Herunterladen"
+"Herunterladen",
+"Keine aktuellen Verkäufe. Günstigstes Angebot: {0}",
+"Promos und Sonderausgaben",
+"Die japanischen Preise sind vom {0}. Das tägliche Update läuft nicht mehr.",
+"Der Setwert zählt jede Karte mit Preis einmal, nach US-Verkäufen."
 ],
 "ja":[
 "カード価格トラッカー",
@@ -1005,7 +1025,11 @@ const WORDS={
 "今すぐ開く",
 "バージョン {0}",
 "この更新には新しいアプリファイルが必要です。",
-"ダウンロード"
+"ダウンロード",
+"最近の販売なし。最安の出品：{0}",
+"プロモ・特別商品",
+"日本語版の価格は{0}時点のものです。毎日の更新が止まっています。",
+"セットの価値は、価格のあるカードを1枚ずつ合計したものです（米国の販売価格）。"
 ]};
 const MODENAMES={en:['Light','Night','Volcano','Deep sea','Forest','Thunderbolt','Haunted tower','Fairy dust','Retro handheld','Holofoil','Gold card'],he:['בהיר','לילה','הר געש','מעמקי הים','יער','ברק','מגדל רדוף','אבק פיות','קונסולה ישנה','הולוגרמה','קלף זהב'],es:['Claro','Noche','Volcán','Mar profundo','Bosque','Relámpago','Torre encantada','Polvo de hadas','Consola retro','Holográfico','Carta de oro'],fr:['Clair','Nuit','Volcan','Fond marin','Forêt','Éclair','Tour hantée','Poussière de fée','Console rétro','Holographique','Carte dorée'],de:['Hell','Nacht','Vulkan','Tiefsee','Wald','Blitz','Spukturm','Feenstaub','Retro-Konsole','Holofolie','Goldkarte'],ja:['ライト','ナイト','火山','深海','森','いなずま','おばけの塔','妖精の粉','レトロ携帯機','ホログラム','ゴールドカード']};
 const t=(k,...a)=>(WORDS[S.set.ui][KEYS.indexOf(k)]??k).replace(/\{(\d)\|([^|]*)\|((?:[^{}]|\{\d\})*)\}/g,(m,i,one,many)=>+a[i]===1?one:many).replace(/\{(\d)\}/g,(m,i)=>a[i]??'');
@@ -1056,30 +1080,95 @@ async function loadHist(ids,days,into,signal){
   const also=into===H?ids.filter(i=>busyIds.has(i)):[];ids=[...new Set(ids)].filter(i=>!into.has(i)&&!i.startsWith('zh-cn-')&&!(into===H&&busyIds.has(i)));if(into===H)ids.forEach(i=>busyIds.add(i));
   try{await fetchHist(ids,days,into,signal)}finally{if(into===H)ids.forEach(i=>busyIds.delete(i))}
   while(also.some(i=>busyIds.has(i)))await pause(150)}
-async function fetchHist(ids,days,into,signal){
-  for(let i=0;i<ids.length;i+=50){const part=ids.slice(i,i+50),j=await get(`/prices/history?ids=${part.map(i=>encodeURIComponent(hid(i))).join(',')}&days=${days}&source=cardmarket,tcgplayer`,signal);for(const id of part)into.set(id,hist(j.data?.[hid(id)]))}}
-async function loadSets(l){if(sets[l])return sets[l];const j=await get('/sets?catalog='+l),a=j.data||[];
+async function fetchHist(all,days,into,signal){
+  if(all.some(i=>usesJP(i.slice(0,i.startsWith('zh-tw')?5:2))))await needJP();
+  const put=(id,h)=>{const e=CN[id];if(e?.p?.length&&!h.tcgplayer&&!h.cardmarket&&Date.now()-e.at<30*DAY)h.pokeinvest={cur:'USD',p:e.p,ten:e.ten||0};into.set(id,h)};
+  const us=async id=>{const c=jpCard(id);return c?into===H?jpHist(c):jpLong(c,days):null},ids=all.filter(i=>!i.startsWith('ja-tcg-'));
+  for(const id of all)if(id.startsWith('ja-tcg-')&&JP){const x=await us(id);put(id,x?{tcgplayer:x}:{})}
+  for(let i=0;i<ids.length;i+=50){const part=ids.slice(i,i+50),j=await get(`/prices/history?ids=${part.map(i=>encodeURIComponent(hid(i))).join(',')}&days=${days}&source=cardmarket,tcgplayer`,signal);for(const id of part){const h=hist(j.data?.[hid(id)]);if(!h.tcgplayer){const x=await us(id);if(x)h.tcgplayer=x}put(id,h)}}}
+async function loadSets(l){if(sets[l]&&(!usesJP(l)||JP))return sets[l];const [j]=await Promise.all([sets[l]?{data:sets[l].raw}:get('/sets?catalog='+l),usesJP(l)&&needJP()]),a=j.data||[];
   const dig=new Set(a.filter(s=>/pocket/i.test(s.series||'')).map(s=>s.id));
-  return sets[l]={dig,list:a.filter(s=>!dig.has(s.id)&&s.total_cards).map(s=>({id:s.id,n:s.name,en:s.name_en&&s.name_en!==s.name?s.name_en:'',s:s.series||'',d:s.release_date||'',t:s.total_cards,logo:https(s.logo_url)}))}}
+  let list=a.filter(s=>!dig.has(s.id)&&s.total_cards).map(s=>({id:s.id,n:s.name,en:s.name_en&&s.name_en!==s.name?s.name_en:'',s:s.series||'',d:s.release_date||'',t:s.total_cards,logo:https(s.logo_url)}));
+  if(l==='ja'&&JP)list=jpSets(list).map(s=>{const b=JP.by.get(jpGid(s.id,s.en));return b?{...s,t:Math.max(s.t,b.cards.length)}:s});
+  if(l==='zh-tw'&&JP)list=list.map(s=>{const n=/^zh-tw-SV?\d+[a-z]?$/i.test(s.id)&&JP.by.get(jpGid(s.id))?.cards.filter(c=>/^\d+\/\d+$/.test(c[3])&&!/[(\[]/.test(c[2])).length;return n>s.t?{...s,t:n}:s});
+  return sets[l]={dig,raw:a,list}}
+
+/* ---- Japanese list: every set and card TCGplayer knows, saved once a day in this project's GitHub repository.
+   It adds sets and cards CardDex lacks, and US prices. Traditional Chinese and Korean cards borrow from it too. ---- */
+const JPURL='https://raw.githubusercontent.com/kingShmulikkk/card-value-tracker/data/ja/';
+let JP=null,jpJob=null;const jpFiles=new Map(),deac=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const usesJP=l=>l==='ja'||l==='zh-tw'||l==='ko';
+const ERAS=[['2025-07-28','ポケモンカードゲーム MEGA'],['2023-01-01','ポケモンカードゲーム スカーレット&バイオレット'],['2019-11-01','剣と盾'],['2016-11-01','サン＆ムーン'],['2013-08-01','XY'],['2010-12-01','ブラック＆ホワイト'],['2009-10-01','LEGEND'],['2006-10-01','ダイヤモンド＆パール'],['2004-02-01','PCG'],['2003-01-01','ポケモンカードゲーム ADV'],['2001-11-15','ポケモンカードe'],['2001-08-01','VS / web'],['2000-01-01','ポケモンカード★neo'],['1996-01-01','ポケットモンスターカードゲーム']];
+async function jpLoad(){
+  let j;const url=JPURL+'all.json',day=new Date(Date.now()-72e6).toISOString().slice(0,10);   // new data arrives around 20:45 UTC
+  let box=null;try{box=await caches.open('jp')}catch{}
+  try{const old=box&&await box.match(url);if(old){j=await old.json();if(j.day<day)throw 0}else throw 0}
+  catch{const keep=j;try{const x=await fetch(url,{credentials:'omit',cache:keep?'no-cache':'default'});if(!x.ok)throw 0;const c=x.clone();j=await x.json();try{await box?.put(url,c)}catch{}}catch{j=keep;if(!j)throw Error('jp')}}
+  const by=new Map(),code=new Map(),name=new Map(),pid=new Map();
+  for(const g of j.sets){by.set(g[0],{g,cards:[]});for(const k of [g[1],/^([\w+-]+):/.exec(g[2])?.[1],/^([A-Za-z]+-P)\b/.exec(g[2])?.[1]])if(k&&!code.has(k.toLowerCase()))code.set(k.toLowerCase(),g[0]);const n=plain(deac(g[2]));if(!name.has(n))name.set(n,g[0])}
+  for(const c of j.cards){const b=by.get(c[1]);if(!b)continue;pid.set(c[0],c);b.cards.push(c)}
+  for(const b of by.values()){b.no=new Map();b.nm=new Map();
+    for(const c of b.cards){const plainOne=!/[(\[]/.test(c[2]),k=c[3]?num0(c[3].split('/')[0]):'';
+      if(k){const o=b.no.get(k);if(!o||plainOne&&/[(\[]/.test(o[2]))b.no.set(k,c)}
+      else{const n=plain(deac(c[2]));b.nm.set(n,b.nm.has(n)?null:c)}}}      // null: two cards with one name, can't tell which
+  JP={day:j.day,by,code,name,pid}}
+const needJP=()=>JP?Promise.resolve():(jpJob??=jpLoad().catch(()=>{}).finally(()=>{jpJob=null}));
+const jpToday=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);
+const setCode=id=>String(id||'').replace(/^(ja|zh-tw|ko)-/,'');
+/* Old sets have no code at TCGplayer, only a name */
+const JPOLD={svls:'svl',pmcg1:'Expansion Pack',pmcg2:'Pokemon Jungle',pmcg3:'Mystery of the Fossils',pmcg4:'Rocket Gang',pmcg5:"Leaders' Stadium",pmcg6:'Challenge from the Darkness',neo1:'Gold, Silver, to a New World...',neo2:'Crossing the Ruins...',neo3:'Awakening Legends',neo4:'Darkness, and to Light...',vs1:'Pokemon VS',web1:'Pokemon Web',e1:'Base Expansion Pack',e2:'The Town on No Map',e3:'Wind from the Sea',e4:'Split Earth',e5:'Mysterious Mountains',pcg1:'Flight of Legends',pcg2:'Clash of the Blue Sky',pcg3:'Rocket Gang Strikes Back',pcg4:'Golden Sky, Silvery Ocean',pcg5:'Mirage Forest',pcg6:'Holon Research Tower',pcg7:'Holon Phantom',pcg8:'Miracle Crystal',pcg9:'Offense and Defense of the Furthest Ends'};
+/* TCGplayer's number for one of our sets */
+function jpGid(sid,en){if(!JP)return 0;const m=/^ja-tcg-g(\d+)$/.exec(sid);if(m)return +m[1];const c=setCode(sid).toLowerCase().replace(/^(sm\d)p$/,'$1+');
+  return JP.code.get(JPOLD[c]||c)||JP.name.get(plain(deac(JPOLD[c]||en||'')))||0}
+function jpCard(id){if(!JP)return null;const m=/^ja-tcg-(\d+)$/.exec(id);if(m)return JP.pid.get(+m[1])||null;const c=known.get(id);if(!c||!usesJP(c.lang))return null;
+  const b=JP.by.get(jpGid(c.setId));return b?b.no.get(num0(c.no))||b.nm.get(plain(deac(c.en||c.name)))||null:null}
+const jpDay=n=>new Date(Date.parse(JP.day+'T00:00:00Z')-n*864e5).toISOString().slice(0,10);
+const jpHist=c=>{const p=[[30,c[8]],[7,c[7]],[1,c[6]],[0,c[5]]].filter(x=>x[1]>0).map(x=>[jpDay(x[0]),x[1]]);return c[5]>0?{cur:'USD',p}:null};
+const jpFile=g=>{if(!jpFiles.has(g))jpFiles.set(g,fetch(JPURL+g+'.json',{credentials:'omit'}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{jpFiles.delete(g);return null}));return jpFiles.get(g)};
+async function jpLong(c,days){const f=await jpFile(c[1]),v=f?.p[c[0]];if(!v)return jpHist(c);const from=jpDay(days),p=f.d.map((d,i)=>[d,v[i]]).filter(x=>x[1]>0&&x[0]>=from);return p.length?{cur:'USD',p}:jpHist(c)}
+const jpPic=(p,big)=>`https://tcgplayer-cdn.tcgplayer.com/product/${p}_${big?'in_1000x1000':'200w'}.jpg`;
+const jpName=c=>c[2].replace(/ - [^ ]*\/[^ ]*(?= |$)/,'').trim();
+function jpSlim(c,sid,sname,lang='ja'){const no=c[3].split('/')[0];
+  return {id:lang==='ja'?'ja-tcg-'+c[0]:sid+'-'+no,lang,name:jpName(c),en:'',no,setId:sid,set:sname,rar:c[4]&&c[4]!=='None'?c[4]:'',img:jpPic(c[0]),big:jpPic(c[0],true)}}
+const jpSetName=g=>g[2].replace(/^[\w+-]+: /,'');
+/* Cards of a set that CardDex lacks: whole sets, pattern versions, and secret cards of Traditional Chinese sets */
+function jpExtra(sid,rows,l){const g=jpGid(sid),b=JP?.by.get(g);if(!b)return [];const st=sets[l]?.list.find(x=>x.id===sid),nm=st?.n||jpSetName(b.g);
+  if(l==='ja'){const used=new Set(),names=new Set(rows.map(c=>plain(deac(c.en||c.name))));for(const c of rows){const x=jpCard(c.id);if(x)used.add(x[0])}
+    return b.cards.filter(c=>!used.has(c[0])&&(c[3]||!names.has(plain(deac(c[2]))))).map(c=>jpSlim(c,sid,nm))}
+  if(l==='zh-tw'&&/^zh-tw-SV?\d+[a-z]?$/i.test(sid)){const have=new Set(rows.map(c=>num0(c.no)));
+    return b.cards.filter(c=>/^\d+\/\d+$/.test(c[3])&&!/[(\[]/.test(c[2])&&parseInt(c[3])>+c[3].split('/')[1]&&!have.has(num0(c[3].split('/')[0]))).map(c=>jpSlim(c,sid,nm,l))}
+  return []}
+function jpSets(list){const taken=new Set(list.map(s=>jpGid(s.id,s.en)));
+  for(const {g} of JP.by.values())if(!taken.has(g[0])&&g[4]){const odd=!g[1]&&g[3]>=jpDay(1),d=odd?'':g[3];list.push({id:'ja-tcg-g'+g[0],n:jpSetName(g),en:'',s:odd||/promo/i.test(g[2])?t('promos'):ERAS.find(e=>d>=e[0])?.[1]||'',d,t:g[4],logo:''})}
+  const pr=s=>s.s===t('promos')?1:0;return list.sort((a,b)=>pr(a)-pr(b)||(a.d<b.d?1:a.d>b.d?-1:0))}
 
 /* ---- Simplified Chinese prices: only inside the Android app, one card at a time, kept for a day ---- */
 const APP=window.AndroidApp||null,CNKEY=KEY+'-cn',DAY=864e5;let CN={},cnQ=[],cnNow=null,cnT;
 if(APP)try{CN=JSON.parse(localStorage.getItem(CNKEY)||'{}')||{}}catch{}
 const plain=x=>String(x??'').toLowerCase().replace(/[^a-z0-9]/g,''),num0=x=>String(x??'').toLowerCase().replace(/^0+(?=.)/,'');
 const cnSet=c=>{const k=String(c.setId||'').replace('zh-cn-',''),g=/^CBB(\d+)C$/.exec(k);return g?'Gem Pack'+(g[1]==='1'?'':' '+g[1]):k==='151C'?'151 Collect':k==='30thC'?'30th Celebration':k};
-const cnPut=id=>{const e=CN[id];H.set(id,e?.p?.length?{pokeinvest:{cur:'USD',p:e.p,ten:e.ten||0}}:{})};
-function cnAsk(ids,first){if(!APP)return;for(const id of ids){if(!id.startsWith('zh-cn-')||cnNow===id)continue;const c=known.get(id),e=CN[id];if(!c)continue;
+/* Which cards PokeInvest is asked about: Simplified Chinese ones, and Japanese ones without any other price */
+const piCan=id=>APP&&(id.startsWith('zh-cn-')||id.startsWith('ja-')&&H.has(id)&&(h=>!h.tcgplayer&&!h.cardmarket)(H.get(id)));
+const jaSet=c=>{const g=JP?.by.get(jpGid(c.setId))?.g;return g?jpSetName(g).replace(/^(MEGA Expansion|High Class Pack:?) /i,''):sets.ja?.list.find(s=>s.id===c.setId)?.en||c.set};
+const piVar=n=>(/[(\[]([^)\]]*)[)\]]/.exec(n)?.[1]||'').replace(/ (Pattern|Holofoil|Holo|Foil)$/i,'');
+const piQuery=c=>c.lang==='zh-cn'?[c.en||c.name,num0(c.no),'chinese',cnSet(c)].join(' '):[(c.en||c.name).replace(/[(\[].*/,'').trim(),/rgb/i.test(c.rar)?'rgb':num0(c.no),piVar(c.name),'japanese',jaSet(c)].filter(Boolean).join(' ');
+function piPick(got,c){const cn=c.lang==='zh-cn',w=plain(cn?cnSet(c):jaSet(c)),pre=cn?'chinese':'japanese',v=plain(piVar(c.name)),first=plain(deac(c.en||c.name).split(/[ ♀♂]/)[0]);
+  return got.find(g=>{const s=plain(g.set);if(!s.startsWith(pre)||!(s.slice(pre.length)===w||!cn&&w.length>3&&(s.includes(w)||w.includes(s.slice(pre.length)))))return false;
+    if(!plain(deac(g.name)).includes(first))return false;const br=plain(/\[([^\]]*)\]/.exec(g.name)?.[1]);if(v?!br||!(br.includes(v)||v.includes(br)):br)return false;
+    return g.number!=null?num0(g.number)===num0(c.no):new RegExp('(^| )'+num0(c.no)+'/','i').test(g.name)})}
+const cnPut=id=>{const e=CN[id];H.set(id,{...H.get(id),...(e?.p?.length?{pokeinvest:{cur:'USD',p:e.p,ten:e.ten||0}}:{})})};
+function cnAsk(ids,first){if(!APP)return;for(const id of ids){if(!piCan(id)||cnNow===id)continue;const c=known.get(id),e=CN[id];if(!c)continue;
     if(e){if(!H.has(id))cnPut(id);if(Date.now()-e.at<DAY)continue}
     if(!cnQ.includes(id))first?cnQ.unshift(id):cnQ.push(id)}cnNext()}
-function cnNext(){if(cnNow||!cnQ.length)return;cnNow=cnQ.shift();const c=known.get(cnNow);clearTimeout(cnT);cnT=setTimeout(()=>window.cnDone(cnNow,''),20000);APP.chinesePrice(cnNow,[c.en||c.name,num0(c.no),'chinese',cnSet(c)].join(' '))}
+function cnNext(){if(cnNow||!cnQ.length)return;cnNow=cnQ.shift();const c=known.get(cnNow);clearTimeout(cnT);cnT=setTimeout(()=>window.cnDone(cnNow,''),20000);APP.chinesePrice(cnNow,piQuery(c))}
 window.cnDone=(id,text)=>{if(id!==cnNow)return;clearTimeout(cnT);const c=known.get(id);let got=null;
   try{got=JSON.parse(text).cards}catch{}
-  if(Array.isArray(got)&&c){const w='chinese'+plain(cnSet(c)),x=got.find(g=>plain(g.set)===w&&num0(g.number)===num0(c.no)&&!/\[/.test(g.name)),e=CN[id]||{p:[]},d=new Date().toISOString().slice(0,10),v=+x?.ungraded_usd;
+  if(Array.isArray(got)&&c){const x=piPick(got,c),e=CN[id]||{p:[]},d=new Date().toISOString().slice(0,10),v=+x?.ungraded_usd;
     CN[id]={at:Date.now(),ten:+x?.psa_10_usd||0,p:v>0?[...e.p.filter(p=>p[0]!==d),[d,v]].slice(-400):e.p};
     try{localStorage.setItem(CNKEY,JSON.stringify(CN))}catch{}}
   if(got)cnPut(id);else if(!H.has(id))H.set(id,{});
   for(const k of long.keys())if(k.endsWith('|'+id))long.delete(k);
-  keepLast();redraw();setTimeout(()=>{cnNow=null;cnNext()},got?900:4000)};
+  keepLast();if(isVal()&&R.state==='done'&&R.rows.some(x=>x.id===id))sortVal();redraw();setTimeout(()=>{cnNow=null;cnNext()},got?900:4000)};
 
 /* ---- values ---- */
 const conv=(v,f,t=S.set.cur)=>v/rates[f]*rates[t];
@@ -1098,10 +1187,12 @@ function value(id,useOwn=true){            // {v,cur,src,at,was} - was = price a
 const cls=d=>d>0?'up':d<0?'down':'', spanName=()=>t('s'+S.set.span);
 const fmtChg=(now,was)=>{const d=now-was,p=was?d/was*100:0;return `<bdi dir="ltr" class="${cls(Math.abs(d)<.005?0:d)}">${d>0?'▲':d<0?'▼':''} ${Math.abs(p).toFixed(1)}% (${money(d,S.set.cur,true)})</bdi>`};
 function chg(id,q=1,long){const x=value(id);if(!x)return '';if(x.src==='own')return `<p class="chg">${t('yourp')}</p>`;return `<p class="chg">${x.was?fmtChg(conv(x.v,x.cur)*q,conv(x.was,x.cur)*q)+(long?' '+spanName():''):long?t('n'+S.set.span):''}</p>`}
-const price=(id,q=1)=>{const x=value(id);return `<p class="price">${x?bd((x.est?'≈ ':'')+money(conv(x.v,x.cur)*q)):`<span class="soft">${t(H.has(id)||id.startsWith('zh-cn-')&&!APP?'nomkt':'loadp')}</span>`}</p>`};
-const ebay=c=>{const j=c.lang!=='en',code=String(c.setId||'').replace(/^(ja|ko|zh-cn|zh-tw)-/,''),w={ja:'Japanese',ko:'Korean','zh-cn':'Chinese','zh-tw':'Chinese'}[c.lang];
+const offer=id=>{if(!H.has(id))return '';const x=jpCard(id);return x?.[9]&&!known.get(id)?.lang.startsWith('zh')?`<span class="soft offer">${t('offer',bd(money(conv(x[9],'USD'))))}</span>`:''};
+const price=(id,q=1)=>{const x=value(id);return `<p class="price">${x?bd((x.est?'≈ ':'')+money(conv(x.v,x.cur)*q)):offer(id)||`<span class="soft">${t(H.has(id)||id.startsWith('zh-cn-')&&!APP?'nomkt':'loadp')}</span>`}</p>`};
+const scode=c=>String(c.setId||'').startsWith('ja-tcg-')?c.set:String(c.setId||'').replace(/^(ja|ko|zh-cn|zh-tw)-/,'');
+const ebay=c=>{const j=c.lang!=='en',code=scode(c),w={ja:'Japanese',ko:'Korean','zh-cn':'Chinese','zh-tw':'Chinese'}[c.lang];
   return 'https://www.ebay.com/sch/i.html?_nkw='+encodeURIComponent((j?[c.en||c.name,c.no,code,w]:[c.name,c.no,c.set]).filter(Boolean).join(' '))+'&LH_Sold=1&LH_Complete=1'};
-const pcl=c=>`<a class="eb" target="_blank" rel="noopener noreferrer" href="${esc('https://www.pricecharting.com/search-products?type=prices&q='+encodeURIComponent(['pokemon',{ja:'japanese',ko:'korean','zh-cn':'chinese','zh-tw':'chinese'}[c.lang],String(c.setId||'').replace(/^(ja|ko|zh-cn|zh-tw)-/,''),c.en||c.name,c.no].filter(Boolean).join(' ')))}">${t('pcharts')}</a>`;
+const pcl=c=>`<a class="eb" target="_blank" rel="noopener noreferrer" href="${esc('https://www.pricecharting.com/search-products?type=prices&q='+encodeURIComponent(['pokemon',{ja:'japanese',ko:'korean','zh-cn':'chinese','zh-tw':'chinese'}[c.lang],scode(c),c.en||c.name,c.no].filter(Boolean).join(' ')))}">${t('pcharts')}</a>`;
 const clink=(c,short)=>`<a class="eb" target="_blank" rel="noopener noreferrer" href="${esc('https://app.getcollectr.com/?query='+encodeURIComponent((c.en||c.name)+' '+c.no))}">${short?'Collectr ↗':t('collectr')}</a>`;
 const elink=(c,short)=>`<a class="eb" href="${esc(ebay(c))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t('ebay')+': '+(c.en||c.name))}">${short?'eBay ↗':t('ebay')}</a>`;
 /* Far apart: one market at least 1.5 times the other, and the higher one worth 5 euros or more. */
@@ -1131,7 +1222,7 @@ const V={set main(h){paint($('main'),h)},set dlg(h){paint($('dlg'),h)}};
 
 /* ---- pieces ---- */
 const bad=new Set();
-const pics=(c,big)=>{const code=String(c.setId||'').replace('zh-tw-',''),tw=c.lang==='zh-tw'&&/^S/.test(code)?`https://assets.tcgdex.net/zh-tw/${code.startsWith('SV')?'SV':'S'}/${encodeURIComponent(code)}/${encodeURIComponent(c.no)}/${big?'high':'low'}.webp`:'';return [GOLD[c.id],big&&c.big,c.img,tw].filter(u=>u&&!bad.has(u))};
+const pics=(c,big)=>{const code=String(c.setId||'').replace('zh-tw-',''),tw=c.lang==='zh-tw'&&/^S/.test(code)?`https://assets.tcgdex.net/zh-tw/${code.startsWith('SV')?'SV':'S'}/${encodeURIComponent(code)}/${encodeURIComponent(c.no)}/${big?'high':'low'}.webp`:'';return [GOLD[c.id],/tcgplayer-cdn/.test(c.img)&&tw,big&&c.big,c.img,tw].filter(u=>u&&!bad.has(u))};
 const face=(c,big)=>{const u=pics(c,big)[0];return u?`<img src="${esc(u)}" alt="${esc(c.en||c.name)}, ${esc(c.set)} ${esc(c.no)}" loading="lazy" decoding="async"${big?' data-big="1"':''}>`:`<span class="ph">${esc(c.name)}<br>${t('nopicture')}</span>`};
 const pic=(c,big)=>`<button class="pic" data-open="${esc(c.id)}" aria-label="${esc(c.en||c.name)}">${face(c,big)}</button>`;
 const title=c=>`<b>${esc(c.name)}</b>${c.en?` <span class="soft en">${esc(c.en)}</span>`:''}`;
@@ -1149,28 +1240,38 @@ function graph(svg,h){
 /* ---- search ---- */
 const tab=()=>({'#collection':'collection','#cart':'cart'})[location.hash]||'search', setOf=()=>{const m=/^#set-(.+)$/.exec(location.hash);try{return m?decodeURIComponent(m[1]):''}catch{return ''}};
 const isVal=()=>R.sort.startsWith('value');
-function sortVal(){const k=new Map(R.rows.map(c=>{const x=value(c.id);return [c.id,x?conv(x.v,x.cur):null]})),d=R.sort==='value|asc'?1:-1;R.rows.sort((a,b)=>{const x=k.get(a.id),y=k.get(b.id);return x==null?(y==null?0:1):y==null?-1:(x-y)*d})}
-const isAll=()=>isVal()||R.all||!!R.set&&R.sort.startsWith('number'), byNo=(a,b)=>a.no.localeCompare(b.no,'en',{numeric:true});
+const secret=c=>{const x=jpCard(c.id);if(!x)return /^(RGB|Special|Hyper|Mega Hyper|Futuristic)/i.test(c.rar);const [a,b]=x[3].split('/');return b!=null&&(!/^\d+$/.test(a)||+a>+b)};
+function sortVal(){const lost=R.sort==='value|desc'?R.rows.filter(c=>!value(c.id)&&secret(c)):[];sortVal0();if(R.set&&lost.length&&lost.length<=12){R.rows=[...lost.sort(byNo),...R.rows.filter(c=>!lost.includes(c))];cnAsk(lost.map(c=>c.id))}}
+function sortVal0(){const k=new Map(R.rows.map(c=>{const x=value(c.id);return [c.id,x?conv(x.v,x.cur):null]})),d=R.sort==='value|asc'?1:-1;R.rows.sort((a,b)=>{const x=k.get(a.id),y=k.get(b.id);return x==null?(y==null?0:1):y==null?-1:(x-y)*d})}
+const isAll=()=>isVal()||R.all||!!R.set, byNo=(a,b)=>a.no.localeCompare(b.no,'en',{numeric:true});
 async function search(more){
   if(!R.q&&!R.set){R.ctl?.abort();R.state='idle';R.rows=[];body();return}
   if(!more){R.ctl?.abort();R.rows=[];R.page=0;R.pages=0}
-  R.all=false;const byVal=isVal(),run=++R.run,ctl=R.ctl=new AbortController(),l=S.set.lang;let every=isAll(),tok='';R.state='load';R.err='';R.note='';R.show=PAGE;body();
+  R.all=!!R.q&&S.set.lang==='ja';const byVal=isVal(),run=++R.run,ctl=R.ctl=new AbortController(),l=S.set.lang;let every=isAll(),tok='';R.state='load';R.err='';R.note='';R.show=PAGE;body();
   try{
     const u=new URLSearchParams({catalog:l,include:'images',pageSize:every?250:PAGE,page:R.page+1}),[s,o]=(byVal?'release_date|desc':R.sort).split('|');
     if(R.q)u.set('name',R.q);if(R.set)u.set('set',R.set);u.set('sort',s);u.set('order',o);
-    let [j,st]=await Promise.all([get('/cards?'+u,ctl.signal),loadSets(l)]);if(run!==R.run)return;
+    const own=/^ja-tcg-g/.test(R.set);let [j,st]=await Promise.all([own?{data:[]}:get('/cards?'+u,ctl.signal),loadSets(l)]);if(run!==R.run)return;
     /* "charizard 199" or "charizard evolving": search the first words, then match the last one to a card number or set */
-    if(!j.meta?.total&&!R.set&&/\s/.test(R.q)){const w=R.q.split(/\s+/);tok=w.pop().replace('#','').toLowerCase();u.set('name',w.join(' '));u.set('pageSize',250);u.set('page',1);j=await get('/cards?'+u,ctl.signal);if(run!==R.run)return;every=R.all=true}
+    if(!j.meta?.total&&!R.set&&!own&&/\s/.test(R.q)&&!(l==='ja'&&jpFind(R.q,st).length)){const w=R.q.split(/\s+/);tok=w.pop().replace('#','').toLowerCase();u.set('name',w.join(' '));u.set('pageSize',250);u.set('page',1);j=await get('/cards?'+u,ctl.signal);if(run!==R.run)return;every=R.all=true}
     const data=j.data||[];
     if(every)for(let p=2;p<=Math.min(4,j.meta?.totalPages||1);p++){u.set('page',p);data.push(...((await get('/cards?'+u,ctl.signal)).data||[]));if(run!==R.run)return}
     const rows=data.filter(c=>!st.dig.has(c.set_id)&&!/^(A|B)\d+[ab]?-|^P-[AB]-/.test(c.id)).map(c=>slim(c,l)).filter(c=>{if(!tok)return true;const z=x=>x.toLowerCase().split('/')[0].replace(/^0+/,''),st1=st.list.find(x=>x.id===c.setId);return z(c.no)===z(tok)||(c.set+' '+(st1?.en||'')+' '+c.setId).toLowerCase().includes(tok)});
     rows.forEach(c=>{known.set(c.id,c)});
+    if(JP&&usesJP(l)){const more=R.set?jpExtra(R.set,rows,l).filter(c=>!R.q||(c.name+' '+c.no).toLowerCase().includes(R.q.toLowerCase())):l==='ja'?jpFind(R.q,st):[];
+      if(more.length){const have=new Set(rows.map(c=>c.id));for(const c of more)if(!have.has(c.id)){known.set(c.id,c);rows.push(c)}
+        if(every&&!byVal&&!s.startsWith('number')){const day=new Map(st.list.map(x=>[x.id,x.d])),k=s==='name'?(a,b)=>(a.en||a.name).localeCompare(b.en||b.name)||byNo(a,b):(a,b)=>(x=>x<0?-1:x>0?1:0)((x=>x[0]<x[1]?-1:x[0]>x[1]?1:0)([day.get(a.setId)||'',day.get(b.setId)||'']));rows.sort((a,b)=>o==='desc'?-k(a,b):k(a,b))}}}
     if(byVal){let bad=null;try{for(let i=0;i<rows.length;i+=50){R.note=t('comparing',i,rows.length);body();await loadHist(rows.slice(i,i+50).map(c=>c.id),32,H,ctl.signal);if(run!==R.run)return}}catch(e){if(e.name==='AbortError')throw e;bad=e}
       R.rows=rows;R.page=R.pages=1;sortVal();R.state='done';if(bad)R.err=bad.message+' '+t('e_part');body();return}
     if(every){R.rows=R.set&&R.sort.startsWith('number')?rows.sort(byNo):rows;R.page=R.pages=1;R.state='done';body();await loadHist(rows.slice(0,PAGE).map(c=>c.id),32,H,ctl.signal);if(run===R.run)body();return}
     R.rows.push(...rows);R.page++;R.pages=j.meta?.totalPages||0;R.state='done';body();
     await loadHist(rows.map(c=>c.id),32,H,ctl.signal);if(run===R.run)body();
   }catch(e){if(e.name==='AbortError'||run!==R.run)return;R.state='done';R.err=e.message;body()}}
+/* Cards in the Japanese list that match the words and that CardDex doesn't have */
+function jpFind(q,st){if(!JP||!q)return [];const w=deac(q).toLowerCase().replace('#','').split(/\s+/).filter(Boolean),mine=new Map(st.list.map(s=>[jpGid(s.id,s.en),s])),out=[];
+  for(const {g,cards,no} of JP.by.values()){const s=mine.get(g[0]);if(!s)continue;const own=s.id.startsWith('ja-tcg-'),sn=deac(g[2]).toLowerCase();
+    for(const c of cards){if(!own&&(!c[3]||no.get(num0(c[3].split('/')[0]))===c))continue;const n=deac(c[2]).toLowerCase();if(w.every((x,i)=>n.includes(x)||i&&(num0(c[3].split('/')[0])===num0(x)||sn.includes(x))))out.push(jpSlim(c,s.id,s.n));if(out.length>=600)return out}}
+  return out}
 function searchPage(){
   const op=a=>a.map(([v,k])=>`<option value="${v}">${esc(t(k))}</option>`).join('');
   V.main=`<div class="row tools"><input class="grow" id="q" type="search" placeholder="${esc(t('ph'))}" aria-label="${esc(t('ph'))}" value="${esc(R.q)}"><select id="lang" aria-label="${esc(t('a_lang'))}">${Object.keys(LANG).map(k=>`<option value="${k}">${esc(ln(k))}</option>`).join('')}</select><select id="sort" aria-label="${esc(t('a_sort'))}">${op([['number|asc','o_num'],['release_date|desc','o_new'],['release_date|asc','o_old'],['value|desc','o_most'],['value|asc','o_least'],['name|asc','o_name']])}</select><select id="setsort" aria-label="${esc(t('a_sets'))}">${op([['cat','ss_cat'],['new','ss_new'],['old','ss_old'],['amt','ss_amt'],['most','o_most'],['least','o_least']])}</select></div><div id="body"></div>`;
@@ -1180,13 +1281,14 @@ const VKEY=KEY+'-sets', WEEK=6048e5;let SV={},vjob=null,vstop='';
 try{SV=JSON.parse(localStorage.getItem(VKEY)||'{}')||{}}catch{}
 /* Worked out beforehand so sorting by value is instant; refreshed quietly afterwards. Euros, one of every card. */
 const SV0={"me06":737,"2026me":10,"30c":7583,"30ccc":740,"me05":573,"me04":379,"me03":428,"me02.5":3625,"me02":1001,"me01":1231,"mep":1061,"mee":1,"sv10.5w":2425,"sv10.5b":2426,"sv10":1541,"sv09":416,"sv08.5":3947,"2024sv":8,"sv08":1017,"sv07":397,"trick-or-trade-2024":12,"sv06.5":527,"ba-2024-armarouge":4,"ba-2024-pikachu":12,"ba-2024-darkrai":9,"sv06":820,"sv05":848,"sv04.5":1763,"clv":101,"clc":319,"clb":127,"sv04":739,"mfb":26,"sv03.5":1803,"trick-or-trade-2023":14,"sv03":308,"sea-exclusives":0,"2023sv":6,"sv02":1172,"sv01":514,"svp":2356,"sve":1,"swsh12.5":2419,"prize-pack":7401,"swsh12":1475,"swsh11":1643,"trick-or-trade-2022":15,"2022swsh":6,"swsh10.5":350,"swsh10":1043,"ba-2022-cinderace":2,"ba-2022-pikachu":10,"ba-2022-eevee":11,"swsh9":1152,"swsh8":1619,"cel25":465,"swsh7":6138,"swsh6":1719,"swsh5":655,"swsh4.5":629,"2021swsh":10,"swsh4":517,"swsh3.5":515,"fut2020":475,"swsh3":317,"ba-2020-charizard":12,"ba-2020-pikachu":3,"ba-2020-mewtwo":14,"swsh2":453,"swsh1":588,"wcd-2019":318,"swshp":4608,"sm12":4949,"2019sm":49,"sm115":213,"sma":2396,"sm11":2719,"sm10":1789,"det1":75,"sm9":7234,"wcd-2018":147,"sm8":2320,"2018sm":80,"sm7.5":851,"sm7":1363,"sm6":1075,"tk-sm-s":9,"tk-sm-n":17,"sm5":1447,"wcd-2017":399,"sm4":427,"sm3.5":632,"sm3":999,"2017sm":42,"sm2":623,"tk-sm-l":4,"tk-sm-r":2,"alt-art-promos":0,"sm1":520,"smp":4919,"wcd-2016":257,"xy12":594,"deck-exclusives":0,"2016xy":114,"xy11":262,"league-championship":0,"xy10":617,"tk-xy-p":0,"tk-xy-su":5,"g1":928,"xy9":874,"2015xy":110,"wcd-2015":116,"xy8":407,"xy7":1501,"xy6":1155,"tk-xy-latia":1,"tk-xy-latio":0,"dc1":404,"xy5":1836,"xy4":1865,"tk-xy-b":1,"tk-xy-w":0,"wcd-2014":272,"xy3":166,"2014xy":70,"xy2":247,"tk-xy-sy":0,"tk-xy-n":2,"xy1":578,"xy0":102,"bw11":2302,"wcd-2013":214,"xyp":4687,"bw10":1927,"bw9":2664,"bw8":2488,"bw7":1393,"wcd-2012":130,"dv1":219,"bw6":2959,"2012bw":258,"bw5":1575,"bw4":1101,"bw3":521,"wcd-2011":378,"tk-bw-z":5,"tk-bw-e":1,"bw2":64,"2011bw":20,"bwp":1972,"bw1":324,"col1":5016,"hgss4":754,"wcd-2010":1099,"hgss3":1075,"hgss2":639,"tk-hs-g":0,"tk-hs-r":37,"hgssp":924,"hgss1":979,"ru1":3736,"pl4":680,"wcd-2009":594,"pl3":1168,"pl2":1116,"pop9":130,"pl1":589,"wcd-2008":869,"dp7":425,"countdown-calendar":0,"pop8":64,"dp6":805,"burger-king":282,"dp5":824,"pop7":143,"dp4":407,"wcd-2007":1025,"dp3":360,"pop6":243,"tk-dp-l":5,"tk-dp-m":7,"dp2":402,"dp1":329,"dpp":541,"pop5":1627,"ex16":5072,"ex15":3788,"wcd-2006":1306,"ex14":4756,"pop4":1442,"ex13":10700,"pop3":483,"tk-ex-m":13,"tk-ex-p":8,"ex12":4129,"ex11":8580,"wcd-2005":514,"exu":635,"ex10":10852,"pop2":648,"ex9":1520,"ex8":13136,"ex7":26301,"wcd-2004":781,"ex-battle-stadium":0,"ex6":4540,"pop1":630,"professor-program":569,"kids-wb":0,"ex5.5":5929,"tk-ex-latio":12,"tk-ex-latia":12,"ex5":1786,"ex4":1160,"ex3":1864,"np":6636,"ex2":977,"ex1":646,"ecard3":29270,"ecard2":13836,"bog":388,"ecard1":3795,"lc":2042,"neo4":6223,"neo3":2103,"si1":2541,"neo2":1021,"neo1":1074,"gym2":2789,"pikachu-world":0,"gym1":1476,"base5":1518,"base4":923,"jumbo":0,"base3":893,"basep":6641,"base2":606,"base1":1202,"miscp":0,"blister-exclusives":0,"first-partner-pack":0,"ja-M7":583,"ja-MG":18,"ja-M6a":445,"ja-MF":104,"ja-M6":692,"ja-M5":411,"ja-M4":471,"ja-M3":315,"ja-MC":2420,"ja-M2a":1060,"ja-M2":1100,"ja-M1S":326,"ja-M1L":422,"ja-M-P":1211,"ja-SV11B":1024,"ja-SV11W":977,"ja-SV10":524,"ja-SV9a":0,"ja-SV9":317,"ja-SV8a":868,"ja-SV8":555,"ja-SV7a":302,"ja-SVLN":0,"ja-SVLS":0,"ja-SVK":0,"ja-SV7":196,"ja-SV6a":164,"ja-SV6":275,"ja-SV5a":427,"ja-SV5K":284,"ja-SV5M":189,"ja-SV4a":1210,"ja-SV4K":192,"ja-SV4M":189,"ja-SV3a":246,"ja-SV3":414,"ja-SV2a":1360,"ja-SV2D":418,"ja-SV2P":208,"ja-SV1a":342,"ja-SV1S":375,"ja-SV1V":220,"ja-S12a":1903,"ja-SV-P":2989,"ja-S12":662,"ja-S11a":254,"ja-S11":1595,"ja-S10a":235,"ja-S10P":252,"ja-S9a":233,"ja-S9":463,"ja-S8b":1751,"ja-S8":1140,"ja-S7D":392,"ja-S6K":879,"ja-S6H":475,"ja-S5I":690,"ja-SM12a":9419,"ja-SM12":1691,"ja-SM11b":2203,"ja-SM11a":1317,"ja-SM11":2822,"ja-SM10b":1186,"ja-SM10a":868,"ja-SM10":1639,"ja-SM9b":433,"ja-SM9a":1643,"ja-SM9":8738,"ja-SM8a":294,"ja-SM8b":4972,"ja-SM8":885,"ja-SM7b":507,"ja-SM7a":297,"ja-SM7":1348,"ja-SM6b":1001,"ja-SM6a":534,"ja-SM6":761,"ja-SM5p":1411,"ja-SM5S":521,"ja-SM5M":694,"ja-SM4p":1073,"ja-SM4S":439,"ja-SM4A":703,"ja-SM3p":3029,"ja-SM3N":629,"ja-SM3H":788,"ja-SM2p":581,"ja-SM2L":365,"ja-SM2K":486,"ja-SM1p":576,"ja-SM1M":4183,"ja-SM1S":648,"ja-CP2":1251,"ja-CP1":943,"ja-PCG9":0,"ja-PCG8":0,"ja-PCG7":0,"ja-PCG6":0,"ja-PCG5":0,"ja-PCG4":0,"ja-PCG3":0,"ja-PCG2":0,"ja-PCG1":0,"ja-E5":0,"ja-E4":0,"ja-E3":0,"ja-E2":0,"ja-E1":0,"ja-web1":0,"ja-VS1":0,"ja-neo4":0,"ja-neo3":0,"ja-neo2":0,"ja-neo1":0,"ja-PMCG6":0,"ja-PMCG5":0,"ja-PMCG4":0,"ja-PMCG3":0,"ja-PMCG2":0,"ja-PMCG1":0,"xya":0,"rc":0,"sp":0,"wp":0},PART=["ba-2024-armarouge", "ba-2024-pikachu", "prize-pack", "ba-2022-cinderace", "ba-2022-pikachu", "ba-2020-charizard", "ba-2020-pikachu", "wcd-2019", "wcd-2018", "tk-sm-s", "wcd-2017", "tk-sm-r", "wcd-2016", "tk-xy-su", "wcd-2015", "tk-xy-latia", "tk-xy-b", "wcd-2014", "tk-xy-n", "wcd-2013", "wcd-2012", "wcd-2011", "tk-bw-z", "tk-bw-e", "bwp", "wcd-2010", "tk-hs-r", "wcd-2009", "wcd-2008", "wcd-2007", "wcd-2006", "wcd-2005", "professor-program", "np", "bog", "ja-MG", "ja-MF", "ja-SM5p", "ja-SM4p", "ja-SM2p", "ja-SM1p"],SVDAY=Date.UTC(2026,11,31);
-const setVal=id=>Array.isArray(SV[id])&&SV[id][0]>0?SV[id][0]:SV0[hid(id)]||null,
-  half=id=>SV[id]?.[0]>0?!!SV[id][2]:PART.includes(hid(id)), pause=ms=>new Promise(r=>setTimeout(r,ms));
+const jpVal=id=>{const b=usesJP(id.startsWith('zh-tw')?'zh-tw':id.slice(0,2))&&/^(ja|zh-tw|ko)-/.test(id)&&JP?.by.get(jpGid(id));if(!b)return null;b.n??=b.cards.filter(c=>c[5]>0).length;return b.g[5]>0?[b.g[5]/rates.USD,b.n<b.cards.length/2]:null};
+const setVal=id=>jpVal(id)?.[0]||(Array.isArray(SV[id])&&SV[id][0]>0?SV[id][0]:SV0[hid(id)]||null),
+  half=id=>jpVal(id)?jpVal(id)[1]:SV[id]?.[0]>0?!!SV[id][2]:PART.includes(hid(id)), pause=ms=>new Promise(r=>setTimeout(r,ms));
 const wantVals=l=>['most','least'].includes(S.set.sets)&&S.set.lang===l&&!NOPRICE.includes(l);
 async function valueSets(l){
   if(vjob||vstop||!wantVals(l))return;
   /* new sets first, then the oldest values, at most 40 in one go */
-  const age=s=>SV[s.id]?.[1]||(hid(s.id) in SV0?SVDAY:0),need=sets[l].list.filter(s=>Date.now()-age(s)>WEEK).sort((x,y)=>age(x)-age(y)).slice(0,40);if(!need.length)return;
+  const age=s=>SV[s.id]?.[1]||(hid(s.id) in SV0?SVDAY:0),need=sets[l].list.filter(s=>!s.id.startsWith('ja-tcg-')&&!jpVal(s.id)&&Date.now()-age(s)>WEEK).sort((x,y)=>age(x)-age(y)).slice(0,40);if(!need.length)return;
   const fresh=need.filter(s=>!age(s)).length;vjob={done:0,all:need.length,show:fresh>5};if(vjob.show)idle();
   for(let i=0;i<need.length&&wantVals(l);){
     if(Date.now()-lastUser<6000){await pause(1000);continue}
@@ -1204,11 +1306,12 @@ const tiles=(a,x={})=>{for(const i of Object.values(S.col))x[i.card.setId]=(x[i.
 function body(){
   const b=$('body');if(!b||tab()!=='search')return;const l=S.set.lang,st=sets[l],sw=(i,on)=>{const w=$(i)?.closest('.dd');if(w)w.hidden=!on};let h='';sw('sort',R.state!=='idle');sw('setsort',R.state==='idle');
   if(l!=='en'&&l!=='ja')h+=`<div class="note">${l==='zh-cn'?t(APP?'cnote':'nop'):t('estnote')}${l==='ko'?' '+t('nopic'):''}</div>`;
+  if(usesJP(l)&&JP&&JP.day<jpToday(4))h+=`<div class="note">${t('jpold',bd(JP.day))}</div>`;
   if(R.set){const s=st?.list.find(x=>x.id===R.set);h+=`<div class="row" style="margin-bottom:14px"><button data-act="allsets">${t('allsets')}</button><h2>${esc(s?s.n:R.set)}</h2>${s?.en?`<span class="soft">${esc(s.en)}</span>`:''}</div>`}
   if(R.err)h+=`<div class="note" role="alert">${esc(R.err)} <button data-act="again">${t('again')}</button></div>`;
   if(R.state==='idle'){
     if(!st){h+=R.err?'':`<p class="empty">${t('loadsets')}</p>`;if(!R.err)loadSets(l).then(()=>body(),e=>{R.err=e.message;body()})}
-    else if(S.set.sets!=='cat'){if(wantVals(l)){h+=`<div class="note"><p>${t('sv_note')}</p>${vjob?.show?`<p id="vnote" role="status">${t('sv_run',vjob.done,vjob.all)}</p>`:vstop&&st.list.some(s=>!setVal(s.id))?`<p>${t('sv_stop')} ${esc(vstop)} <button data-act="vgo">${t('again')}</button></p>`:''}</div>`;if(!vjob&&!vstop)setTimeout(()=>valueSets(l))}h+=tiles(orderSets(st.list))}
+    else if(S.set.sets!=='cat'){if(wantVals(l)){h+=`<div class="note"><p>${t(usesJP(l)&&JP?'sv_us':'sv_note')}</p>${vjob?.show?`<p id="vnote" role="status">${t('sv_run',vjob.done,vjob.all)}</p>`:vstop&&st.list.some(s=>!setVal(s.id))?`<p>${t('sv_stop')} ${esc(vstop)} <button data-act="vgo">${t('again')}</button></p>`:''}</div>`;if(!vjob&&!vstop)setTimeout(()=>valueSets(l))}h+=tiles(orderSets(st.list))}
     else{const g=new Map();for(const s of st.list)(g.get(s.s)||g.set(s.s,[]).get(s.s)).push(s);h+=[...g].map(([n,a])=>`<h3>${esc(n||t('other'))}</h3>${tiles(a)}`).join('')}
   }else{
     const q=R.q.toLowerCase(),m=q&&!R.set&&st?st.list.filter(s=>(s.n+' '+s.en).toLowerCase().includes(q)).slice(0,6):[];
@@ -1217,7 +1320,7 @@ function body(){
     if(R.state==='load')h+=`<p class="${R.note?'empty':'vh'}" role="status">${esc(R.note||t('finding'))}</p>${R.rows.length?'':`<div class="grid" aria-hidden="true">${'<article class="c sk"><span></span><i></i><i></i></article>'.repeat(12)}</div>`}`;
     else if(!R.rows.length&&!R.err)h+=`<div class="empty"><h2>${t('none')}</h2><p>${t('none2')}</p></div>`;
     else if(isAll()?R.rows.length>R.show:R.page<R.pages&&!R.err)h+=`<p class="empty"><button data-act="more">${t('more')}</button></p>`}
-  paint(b,h);const mo=b.querySelector('[data-act=more]');io.disconnect();if(mo&&R.state!=='load'&&!R.err)io.observe(mo);cnIO.disconnect();if(APP&&l==='zh-cn')for(const x of b.querySelectorAll('.c[data-key]'))if(!H.has(x.dataset.key))cnIO.observe(x)}
+  paint(b,h);const mo=b.querySelector('[data-act=more]');io.disconnect();if(mo&&R.state!=='load'&&!R.err)io.observe(mo);cnIO.disconnect();if(APP&&(l==='zh-cn'||l==='ja'))for(const x of b.querySelectorAll('.c[data-key]')){const id=x.dataset.key;if(l==='ja'?piCan(id)&&!(Date.now()-CN[id]?.at<DAY):!H.has(id))cnIO.observe(x)}}
 const cnIO=new IntersectionObserver(e=>cnAsk(e.filter(x=>x.isIntersecting).map(x=>x.target.dataset.key)),{rootMargin:'250px'});
 const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)&&R.state!=='load')ACT.more()},{rootMargin:'500px'});
 
@@ -1228,7 +1331,7 @@ function series(list){const hs=list.map(i=>{const o=S.own[i.card.id];return {q:i
   return {cur:S.set.cur,p:days.map(d=>[d,hs.reduce((s,x)=>{if(x.own)return s+x.own*x.q;if(!x.h)return s;let v=x.h.p[0][1];for(const p of x.h.p){if(p[0]>d)break;v=p[1]}return s+conv(v,x.h.cur)*x.q},0)])}}
 async function refresh(){
   const b=tab(),ids=Object.keys(b==='cart'?S.cart:S.col);colErr='';
-  cnAsk(ids);try{await loadHist(ids,32,H);keepLast()}catch(e){colErr=e.message}
+  cnAsk(ids);try{await loadHist(ids,32,H);cnAsk(ids);keepLast()}catch(e){colErr=e.message}
   if(tab()===b)draw()}
 const byValue=a=>a.map(i=>{const x=value(i.card.id);return [i,x?conv(x.v,x.cur)*i.qty:-1,x?conv(x.v,x.cur):-1]});
 function collectionPage(){
@@ -1265,11 +1368,11 @@ function openCard(id){
   const c=known.get(id);if(!c)return;dlgId=id;const h=H.get(id),own=S.own[id],f=(s,n)=>`<p class="row" style="justify-content:space-between"><span>${n}</span><b class="num">${h?.[s]?money(conv(h[s].p.at(-1)[1],h[s].cur)):'–'}</b></p>`;
   const x=value(id),all=around(),k=all.indexOf(id);
   V.dlg=`<div class="row" id="dh" style="flex-wrap:nowrap;justify-content:space-between;align-items:start;margin-bottom:14px"><div><h2 id="dt">${esc(c.name)}</h2><p class="soft">${esc([c.en,c.set,c.no,c.rar,ln(c.lang)].filter(Boolean).join(', '))}</p></div><span class="arrows">${all.length>1&&k>=0?`<button data-act="prev" aria-label="${esc(t('prev'))}"${k?'':' disabled'}>${RTL()?'›':'‹'}</button><button data-act="next" aria-label="${esc(t('next'))}"${k<all.length-1?'':' disabled'}>${RTL()?'‹':'›'}</button>`:''}<button data-act="shut" aria-label="${esc(t('close'))}">×</button></span></div>
-  <div class="dl" data-key="${esc(id)}">${pic(c,true).replace('data-open','data-none')}<div style="display:grid;gap:10px;align-content:start"><div>${price(id)}${chg(id,1,true)}${x?.est?`<p class="soft">${t('estnote')}</p>`:''}${extra(id,true)}</div>${h?.pokeinvest?f('pokeinvest',t('cnone','PokeInvest'))+(h.pokeinvest.ten?`<p class="row" style="justify-content:space-between"><span>PSA 10</span><b class="num">${money(conv(h.pokeinvest.ten,'USD'))}</b></p>`:'')+`<p class="soft"><a class="eb" href="https://www.pokeinvest.io" target="_blank" rel="noopener noreferrer">Prices by PokeInvest</a></p>`+(h.pokeinvest.p.length>1?`<svg data-g="${esc(id)}" role="img" aria-label="${esc(c.en||c.name)}"></svg>`:''):pickH(h)?f('tcgplayer',t('uslong'))+f('cardmarket',t('eulong'))+`<svg data-g="${esc(id)}" role="img" aria-label="${esc(c.en||c.name)}"></svg>`:''}
+  <div class="dl" data-key="${esc(id)}">${pic(c,true).replace('data-open','data-none')}<div style="display:grid;gap:10px;align-content:start"><div>${price(id)}${chg(id,1,true)}${x?.est?`<p class="soft">${t('estnote')}</p>`:''}${extra(id,true)}</div>${h?.pokeinvest?f('pokeinvest',t('cnone','PokeInvest'))+(h.pokeinvest.ten?`<p class="row" style="justify-content:space-between"><span>PSA 10</span><b class="num">${money(conv(h.pokeinvest.ten,'USD'))}</b></p>`:'')+`<p class="soft"><a class="eb" href="https://www.pokeinvest.io" target="_blank" rel="noopener noreferrer">Prices by PokeInvest</a></p>`+(h.pokeinvest.p.length>1?`<svg data-g="${esc(id)}" role="img" aria-label="${esc(c.en||c.name)}"></svg>`:''):CN[id]?.ten&&!pickH(h)?`<p class="row" style="justify-content:space-between"><span>PSA 10</span><b class="num">${money(conv(CN[id].ten,'USD'))}</b></p><p class="soft"><a class="eb" href="https://www.pokeinvest.io" target="_blank" rel="noopener noreferrer">Prices by PokeInvest</a></p>`:pickH(h)?f('tcgplayer',t('uslong'))+f('cardmarket',t('eulong'))+`<svg data-g="${esc(id)}" role="img" aria-label="${esc(c.en||c.name)}"></svg>`:''}
   <div class="row"><button class="grow" data-add="col|${esc(id)}">${S.col[id]?t('own2',S.col[id].qty):t('addcol')}</button><button class="main grow" data-add="cart|${esc(id)}">${S.cart[id]?t('cart2',S.cart[id].qty):t('addcart')}</button></div>
   <details class="own"${own||!x&&(H.has(id)||c.lang==='zh-cn')?' open':''}><summary>${t('setown')}</summary><form id="own"><label class="soft" for="ov">${t('ownlabel',S.set.cur)}</label><div class="row" style="margin-top:4px;flex-wrap:nowrap"><input id="ov" class="grow" type="number" inputmode="decimal" min="0" step="any" value="${own?+conv(own.v,own.cur).toFixed(2):''}"><button>${t('saveprice')}</button></div>${own?`<button type="button" data-act="unown" style="margin-top:8px">${pickH(h)?t('usemkt'):t('remove')}</button>`:''}</form></details></div></div>`;
   if(!$('dlg').open)pop();graphs();
-  if(c.lang==='zh-cn')cnAsk([id],true);else if(!H.has(id))loadHist([id],32,H).then(()=>{if(dlgId===id)openCard(id)},()=>{})}
+  if(c.lang==='zh-cn')cnAsk([id],true);else if(!H.has(id))loadHist([id],32,H).then(()=>{if(dlgId===id)openCard(id)},()=>{});else cnAsk([id],true)}
 const RTL=()=>S.set.ui==='he',around=()=>[...new Set([...document.querySelectorAll('#main [data-open]')].map(e=>e.dataset.open))];
 /* The card window gets its own step in the browser history, so Back closes it */
 function pop(){$('dlg').showModal();$('dlg').scrollTop=0;try{history.pushState({d:1},'')}catch{}}
