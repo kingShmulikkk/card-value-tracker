@@ -1,0 +1,35 @@
+# Once a day: fetch the Japanese card list and prices and save them on the "data" branch.
+# Runs no third-party actions, uses no secrets, and may only write to this repository.
+name: Japanese cards and prices
+on:
+  schedule:
+    - cron: '41 20 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/japan.yml', 'tools/japan.py']
+permissions:
+  contents: write
+concurrency: japan
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Get the script and the previous data
+        run: |
+          git clone -q --depth 1 --branch main "https://github.com/$REPO" code
+          git clone -q --depth 1 --branch data "https://github.com/$REPO" old || mkdir old
+      - name: Fetch cards and prices
+        run: python3 code/tools/japan.py old new
+      - name: Save
+        run: |
+          [ -d new/ja ] || { echo "Nothing new"; exit 0; }
+          cd new
+          git init -q -b data
+          git add -A
+          git -c user.name="Daily update" -c user.email="noreply@github.com" commit -q -m "Japanese cards and prices"
+          git push -q --force "https://x-access-token:$TOKEN@github.com/$REPO" data
